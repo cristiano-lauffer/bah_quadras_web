@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { irParaInicio, rolarParaOTopo } from "../utils/rolagem.js";
+import LogoSimbolo from "./LogoSimbolo.jsx";
 import "../css/Footer.css";
 
 export default function Footer() {
@@ -11,9 +12,7 @@ export default function Footer() {
       <div className="rodape-conteudo">
         <div className="rodape-marca">
           <Link to="/" className="logo rodape-logo" onClick={paraInicio}>
-            <span className="logo-simbolo" aria-hidden="true">
-              ⚽
-            </span>
+            <LogoSimbolo className="logo-simbolo" />
 
             <span className="logo-texto">
               <strong>BAH</strong>

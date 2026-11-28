@@ -21,6 +21,7 @@
   --green-light: #e8f5ee;    /* fundos suaves, chips selecionados */
   --green-texto: #067646;    /* links, ícones e textos em verde (contraste 5:1 sobre o verde-claro) */
   --green-forte: #064b37;    /* texto verde sobre --green-light */
+  --logo: #0f6e50;           /* cor do símbolo sobre fundos do tema (o verde original do logo) */
 
   /* Superfícies e texto */
   --text: #17332b;
@@ -64,6 +65,7 @@
     --green-light: #163a2c;
     --green-texto: #4fd08f;
     --green-forte: #9be8c0;
+    --logo: #4fd08f;
     --text: #e4ede9;
     --text-2: #c9d6d0;
     --muted: #9db0a8;
@@ -101,6 +103,7 @@
   --green-light: #163a2c;
   --green-texto: #4fd08f;
   --green-forte: #9be8c0;
+  --logo: #4fd08f;
   --text: #e4ede9;
   --text-2: #c9d6d0;
   --muted: #9db0a8;
@@ -133,3 +136,26 @@
 #root { min-height: 100vh; }
 .public-page { min-height: 100vh; display: flex; flex-direction: column; }
 .public-page main { flex: 1; }
+
+/* =========================================================
+   SÍMBOLO DO BAH QUADRAS (componente LogoSimbolo)
+   O PNG é só o molde: a cor vem de `color` e o tamanho, da altura.
+   :where() deixa esta regra com prioridade zero, para o CSS de cada lugar
+   (Header.css, Auth.css, Painel.css) poder trocar altura e cor.
+   ========================================================= */
+:where(.logo-marca) {
+  display: inline-block;
+  flex-shrink: 0;
+  height: 40px;
+  aspect-ratio: 262 / 382;
+  background-color: currentColor;
+  -webkit-mask: url("/logo-bah-quadras.png") center / contain no-repeat;
+  mask: url("/logo-bah-quadras.png") center / contain no-repeat;
+}
+
+/* Modo de alto contraste do Windows: usa a cor de texto do sistema. */
+@media (forced-colors: active) {
+  .logo-marca.logo-marca {
+    background-color: CanvasText;
+  }
+}

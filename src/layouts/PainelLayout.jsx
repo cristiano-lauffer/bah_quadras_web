@@ -4,6 +4,7 @@ import { LogOut, Menu, X } from "lucide-react";
 import { useTitulo } from "../hooks/useTitulo.js";
 import { sair } from "../services/sessaoService.js";
 import BotaoTema from "../components/BotaoTema.jsx";
+import LogoSimbolo from "../components/LogoSimbolo.jsx";
 import "../css/Painel.css";
 
 /**
@@ -46,7 +47,7 @@ export default function PainelLayout({ variante = "empresa", rotulo, menu, perfi
       <aside className="pn-lateral" aria-label="Menu da área">
         <div className="pn-lateral-topo">
           <Link to="/" className="pn-logo">
-            <span className="pn-logo-icone" aria-hidden="true">⚽</span>
+            <LogoSimbolo className="pn-logo-icone" />
             <span>
               BAH <strong>QUADRAS</strong>
               {rotulo && <small>{rotulo}</small>}
