@@ -32,17 +32,10 @@
   text-decoration: none;
 }
 
+/* Símbolo (LogoSimbolo): branco sobre o fundo escuro do cabeçalho e do rodapé */
 .logo-simbolo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 39px;
-  height: 39px;
-  border-radius: 10px;
-
-  background: #0a8050;
-  font-size: 23px;
+  height: 42px;
+  color: #fff;
 }
 
 .logo-texto {
@@ -189,9 +182,7 @@
   }
 
   .logo-simbolo {
-    width: 34px;
-    height: 34px;
-    font-size: 20px;
+    height: 36px;
   }
 
   .logo-texto strong {

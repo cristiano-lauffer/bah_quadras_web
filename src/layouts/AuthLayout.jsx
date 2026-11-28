@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import BotaoTema from "../components/BotaoTema.jsx";
+import LogoSimbolo from "../components/LogoSimbolo.jsx";
 import { forcaSenha } from "../utils/mascaras.js";
 import "../css/Auth.css";
 
@@ -27,7 +28,7 @@ export default function AuthLayout({
     <div className="auth">
       <aside className="auth-lateral">
         <Link to="/" className="auth-logo" aria-label="Bah Quadras - página inicial">
-          <span className="auth-logo-icone" aria-hidden="true">⚽</span>
+          <LogoSimbolo className="auth-logo-icone" />
           <span>
             BAH <strong>QUADRAS</strong>
           </span>
@@ -58,7 +59,7 @@ export default function AuthLayout({
       <main className="auth-conteudo">
         <div className="auth-topo">
           <Link to="/" className="auth-logo auth-logo-mobile" aria-label="Bah Quadras - página inicial">
-            <span className="auth-logo-icone" aria-hidden="true">⚽</span>
+            <LogoSimbolo className="auth-logo-icone" />
             <span>
               BAH <strong>QUADRAS</strong>
             </span>

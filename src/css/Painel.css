@@ -23,6 +23,7 @@
   --pn-menu-ativo-texto: #fff;
   --pn-menu-borda: rgba(255, 255, 255, 0.1);
   --pn-menu-logo: #fff;
+  --pn-menu-marca: #fff;
 
   display: grid;
   grid-template-columns: var(--pn-lateral) minmax(0, 1fr);
@@ -40,7 +41,8 @@
   --pn-menu-ativo-fundo: var(--green-light);
   --pn-menu-ativo-texto: var(--green-dark);
   --pn-menu-borda: var(--line);
-  --pn-menu-logo: var(--green-dark);
+  --pn-menu-logo: var(--green-forte); /* igual ao --green-dark no tema claro; verde-claro legível no escuro */
+  --pn-menu-marca: var(--logo);
 }
 
 .pn :is(a, button, input, select, textarea, label):focus-visible {
@@ -106,14 +108,10 @@
   letter-spacing: 0.4px;
 }
 
+/* Símbolo (LogoSimbolo): branco no menu escuro (empresa/admin), cor do tema no menu claro (jogador) */
 .pn-logo-icone {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: var(--green);
-  font-size: 20px;
+  height: 40px;
+  color: var(--pn-menu-marca);
 }
 
 .pn-fechar {

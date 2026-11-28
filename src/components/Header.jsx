@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import BotaoTema from "./BotaoTema.jsx";
+import LogoSimbolo from "./LogoSimbolo.jsx";
 import { useSessao } from "../hooks/useSessao.js";
 import { sair } from "../services/sessaoService.js";
 import { irParaInicio } from "../utils/rolagem.js";
@@ -102,9 +103,7 @@ export default function Header() {
             irParaInicio(e, pathname, hash);
           }}
         >
-          <span className="logo-simbolo" aria-hidden="true">
-            ⚽
-          </span>
+          <LogoSimbolo className="logo-simbolo" />
 
           <span className="logo-texto">
             <strong>BAH</strong>
