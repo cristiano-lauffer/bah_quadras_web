@@ -10,7 +10,7 @@ import SecaoConfiguracoes from "../components/perfil/SecaoConfiguracoes.jsx";
 import { useDados } from "../hooks/useDados.js";
 import { carregarDadosDoUsuario, dadosDoUsuario, salvarDadosDoUsuario, salvarFoto } from "../services/usuarioService.js";
 import { listarQuadrasPublicas } from "../services/catalogoService.js";
-import { lerArquivo } from "../services/uploadService.js";
+import { prepararFoto, validarFoto } from "../services/uploadService.js";
 import { listarReservas, separarReservas } from "../services/reservasService.js";
 import { listarFavoritos, removerFavorito as removerFavoritoSalvo } from "../services/favoritosService.js";
 import { iniciais } from "../utils/formatadores.js";
@@ -76,11 +76,12 @@ export default function PerfilUsuario() {
           avatar={avatar}
           enviandoFoto={enviandoFoto}
           onFoto={async (arquivo) => {
-            if (!["image/jpeg", "image/png", "image/webp"].includes(arquivo.type)) return setToast("Use uma foto JPG, PNG ou WebP.");
-            if (arquivo.size > 5 * 1024 * 1024) return setToast("A foto precisa ter até 5 MB.");
+            const problema = validarFoto(arquivo);
+            if (problema) return setToast(problema);
             setEnviandoFoto(true);
             try {
-              setEditado(await salvarFoto(await lerArquivo(arquivo)));
+              // Foto de perfil aparece pequena: 512px bastam
+              setEditado(await salvarFoto(await prepararFoto(arquivo, 512)));
               setToast("Foto de perfil atualizada!");
             } catch (erro) {
               setToast(erro.message);

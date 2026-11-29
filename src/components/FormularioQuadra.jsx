@@ -9,12 +9,9 @@ import {
   tiposPiso,
 } from "../services/quadrasService.js";
 import { fotosSugeridas } from "../config/fotos.js";
-import { lerArquivo } from "../services/uploadService.js";
+import { prepararFoto, TIPOS_FOTO, validarFoto } from "../services/uploadService.js";
 import { formatarPreco, foto as fotoTamanho } from "../utils/formatadores.js";
 import "../css/FormularioQuadra.css";
-
-const TIPOS_FOTO = ["image/jpeg", "image/png", "image/webp"];
-const MAX_FOTO = 5 * 1024 * 1024;
 
 const vazio = {
   nome: "",
@@ -287,7 +284,7 @@ export default function FormularioQuadra({ inicial }) {
           <div className="pn-card-topo">
             <div>
               <h2>Foto de capa</h2>
-              <p>Envie uma foto da sua quadra (JPG, PNG ou WebP, até 5 MB) ou escolha uma das sugestões.</p>
+              <p>Envie uma foto da sua quadra (JPG, PNG ou WebP, de preferência na horizontal) ou escolha uma das sugestões.</p>
             </div>
             <label className="pn-botao pn-botao-contorno fq-enviar-foto">
               Enviar foto
@@ -299,9 +296,10 @@ export default function FormularioQuadra({ inicial }) {
                   const arquivo = e.target.files?.[0];
                   e.target.value = "";
                   if (!arquivo) return;
-                  if (!TIPOS_FOTO.includes(arquivo.type)) return setErros((a) => ({ ...a, imagem: "Use uma foto JPG, PNG ou WebP." }));
-                  if (arquivo.size > MAX_FOTO) return setErros((a) => ({ ...a, imagem: "A foto precisa ter até 5 MB." }));
-                  const dataUrl = await lerArquivo(arquivo);
+                  const problema = validarFoto(arquivo);
+                  if (problema) return setErros((a) => ({ ...a, imagem: problema }));
+                  // Reduz e comprime antes da prévia: é essa versão leve que vai para a API ao salvar
+                  const dataUrl = await prepararFoto(arquivo);
                   setErros((a) => ({ ...a, imagem: "" }));
                   setForm((f) => ({ ...f, imagem: dataUrl }));
                 }}

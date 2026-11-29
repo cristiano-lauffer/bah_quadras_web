@@ -319,12 +319,30 @@
 }
 
 .home-hero-foto-secundaria {
+  position: absolute;
   left: 0;
   bottom: 0;
   width: 46%;
   height: 46%;
+  overflow: hidden;
   border: 6px solid var(--green-deep);
   border-radius: 24px;
+  background: var(--green-deep);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Rodízio de esportes: as fotos ficam empilhadas e só a ativa aparece */
+.home-hero-visual .home-hero-foto-secundaria img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-shadow: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.home-hero-visual .home-hero-foto-secundaria img.ativa {
+  opacity: 1;
 }
 
 .home-flutuante {

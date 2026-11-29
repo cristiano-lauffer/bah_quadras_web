@@ -1,6 +1,35 @@
+import { useEffect, useState } from "react";
 import { ArrowRight, CalendarCheck, Search, Star, Trophy } from "lucide-react";
 import { fotosDecoracao } from "../../config/fotos.js";
 import { corDoNome, formatarNota, foto, iniciais } from "../../utils/formatadores.js";
+
+const TROCA_MS = 3500;
+
+/**
+ * Foto pequena do topo: troca de esporte a cada poucos segundos (vôlei, futebol...).
+ * Todas as fotos ficam na página (já carregadas) e só a ativa aparece, com transição suave.
+ * Para quem pede menos movimento no sistema, fica parada na primeira.
+ */
+function FotoRodizio() {
+  const fotos = fotosDecoracao.heroRodizio;
+  const [atual, setAtual] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => {
+      if (!document.hidden) setAtual((i) => (i + 1) % fotos.length);
+    }, TROCA_MS);
+    return () => clearInterval(id);
+  }, [fotos.length]);
+
+  return (
+    <div className="home-hero-foto-secundaria">
+      {fotos.map((f, i) => (
+        <img key={f.url} className={i === atual ? "ativa" : undefined} {...foto(f.url, 320)} alt="" />
+      ))}
+    </div>
+  );
+}
 
 /** Topo da Home: título, busca (texto + esporte) e prova social. */
 export default function HomeHero({ busca, onBusca, modalidade, onModalidade, modalidades, onBuscar, depoimentos, mediaGeral, totalAvaliacoes }) {
@@ -74,7 +103,7 @@ export default function HomeHero({ busca, onBusca, modalidade, onModalidade, mod
 
         <div className="home-hero-visual" aria-hidden="true">
           <img className="home-hero-foto-principal" {...foto(fotosDecoracao.heroPrincipal, 600)} alt="" />
-          <img className="home-hero-foto-secundaria" {...foto(fotosDecoracao.heroSecundaria, 320)} alt="" />
+          <FotoRodizio />
 
           <div className="home-flutuante home-flutuante-reserva">
             <span className="home-flutuante-icone">

@@ -3,8 +3,16 @@
 const unsplash = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=80`;
 
 export const fotosDecoracao = {
-  heroPrincipal: unsplash("photo-1522778119026-d647f0596c20"),
-  heroSecundaria: unsplash("photo-1592656094267-764a45160876"),
+  // Arena do Grêmio. Foto: ElFerno, Wikimedia Commons, licença CC BY 4.0
+  // https://commons.wikimedia.org/wiki/File:Arena_do_Gr%C3%AAmio_-_26out2024.jpg
+  heroPrincipal: "/fotos/home/arena-do-gremio.jpg",
+  // Foto pequena do topo da Home: vai trocando entre os esportes
+  heroRodizio: [
+    { esporte: "Vôlei de praia", url: unsplash("photo-1592656094267-764a45160876") },
+    { esporte: "Futebol", url: unsplash("photo-1551958219-acbc608c6377") },
+    { esporte: "Basquete", url: unsplash("photo-1521412644187-c49fa049e84d") },
+    { esporte: "Tênis", url: unsplash("photo-1617883861744-13b534e3b928") },
+  ],
   ctaEmpresa: unsplash("photo-1504450758481-7338eba7524a"),
 };
 
