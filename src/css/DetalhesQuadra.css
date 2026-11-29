@@ -114,6 +114,8 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  /* Mesma altura da foto principal: com 4 ou 5 fotos as miniaturas encolhem em vez de esticar a galeria */
+  height: 420px;
 }
 
 .dq-miniatura {
@@ -554,6 +556,7 @@
 
   .dq-galeria-miniaturas {
     flex-direction: row;
+    height: auto;
   }
 
   .dq-miniatura {

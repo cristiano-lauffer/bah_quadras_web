@@ -5,7 +5,7 @@ import EmpresaLayout from "../layouts/EmpresaLayout.jsx";
 import Esqueleto from "../components/Esqueleto.jsx";
 import { useDados } from "../hooks/useDados.js";
 import { obterEmpresa, salvarEmpresa } from "../services/empresaService.js";
-import { lerArquivo } from "../services/uploadService.js";
+import { prepararFoto, TIPOS_FOTO, validarFoto } from "../services/uploadService.js";
 import { foto as fotoTamanho } from "../utils/formatadores.js";
 import {
   cnpjCompleto,
@@ -37,8 +37,6 @@ const emMinutos = (h) => (h === "00:00" ? 24 * 60 : Number(h.slice(0, 2)) * 60);
 
 const mascaras = { telefone: mascaraTelefone, whatsapp: mascaraTelefone, cnpj: mascaraCnpj, cep: mascaraCep };
 
-const TIPOS_FOTO = ["image/jpeg", "image/png", "image/webp"];
-const MAX_FOTO = 5 * 1024 * 1024;
 const MAX_FOTOS = 12;
 
 // Converte o objeto da empresa para um formulário "plano" (mais fácil de editar).
@@ -64,11 +62,11 @@ function paraFormulario(e) {
   };
 }
 
-/** Lê a foto escolhida (data URL) depois de conferir tipo e tamanho. Devolve { dataUrl } ou { erro }. */
+/** Confere a foto escolhida e devolve a versão reduzida (data URL). Devolve { dataUrl } ou { erro }. */
 async function lerFoto(arquivo) {
-  if (!TIPOS_FOTO.includes(arquivo.type)) return { erro: "Use fotos JPG, PNG ou WebP." };
-  if (arquivo.size > MAX_FOTO) return { erro: "Cada foto precisa ter até 5 MB." };
-  return { dataUrl: await lerArquivo(arquivo) };
+  const erro = validarFoto(arquivo);
+  if (erro) return { erro };
+  return { dataUrl: await prepararFoto(arquivo) };
 }
 
 // O formulário só abre com o perfil já carregado da API.
@@ -314,7 +312,7 @@ function Formulario({ empresa }) {
           <div className="pn-card-topo">
             <div>
               <h2>Fotos</h2>
-              <p>A capa aparece no topo do perfil. Envie até {MAX_FOTOS} fotos do espaço (JPG, PNG ou WebP, até 5 MB cada).</p>
+              <p>A capa aparece no topo do perfil. Envie até {MAX_FOTOS} fotos do espaço (JPG, PNG ou WebP).</p>
             </div>
           </div>
           <div className="ep-fotos">
